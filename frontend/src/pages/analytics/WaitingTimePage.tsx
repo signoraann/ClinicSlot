@@ -38,6 +38,16 @@ export function WaitingTimePage() {
   const byHour = chartPoints(findSeries(data, 'byHour'));
   const byDoctor = chartPoints(findSeries(data, 'byDoctor'));
   const distribution = chartPoints(findSeries(data, 'distribution'));
+
+  /** Обрезаем часы без приёмов по краям, нули внутри превращаем в разрывы линии. */
+  const hourly = (() => {
+    const values = byHour.map((p) => p.value ?? 0);
+    const first = values.findIndex((v) => v > 0);
+    if (first === -1) return [];
+    const last = values.length - 1 - [...values].reverse().findIndex((v) => v > 0);
+    return byHour.slice(first, last + 1).map((p) => ({ ...p, value: p.value ? p.value : null }));
+  })();
+
   const showDistribution = distribution.length > 0 || loading;
   const chartHeight = rankedHeight(byDoctor.length);
   const { colors, grid, axis, tooltip, barRadius } = chartTheme;
@@ -66,12 +76,12 @@ export function WaitingTimePage() {
               title={findSeries(data, 'byHour')?.title || 'Ожидание по часам дня'}
               subtitle="В какие часы очередь растёт: среднее ожидание после регистрации"
               loading={loading}
-              empty={!byHour.length}
+              empty={!hourly.length}
               className="full"
               height={280}
           >
             <ResponsiveContainer width="100%" height="100%">
-              <LineChart data={byHour} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
+              <LineChart data={hourly} margin={{ top: 8, right: 12, left: -12, bottom: 0 }}>
                 <CartesianGrid {...grid} />
                 <XAxis dataKey="label" {...axis} />
                 <YAxis {...axis} />
@@ -82,6 +92,7 @@ export function WaitingTimePage() {
                     name="Ср. ожидание"
                     stroke={colors.primary}
                     strokeWidth={3}
+                    connectNulls={false}
                     dot={{ r: 3, fill: colors.primary, strokeWidth: 0 }}
                     activeDot={{ r: 5 }}
                 />
