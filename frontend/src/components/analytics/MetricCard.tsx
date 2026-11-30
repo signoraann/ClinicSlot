@@ -1,8 +1,7 @@
-import { Card, Statistic, Typography } from 'antd';
+import { Skeleton } from 'antd';
 import { ArrowDownOutlined, ArrowUpOutlined } from '@ant-design/icons';
 import type { AnalyticsCard } from '@/types';
 import { cardComparisonText, formatCardValue } from '@/utils/analytics';
-import { colors } from '@/theme';
 
 interface Props {
   card?: AnalyticsCard | null;
@@ -22,27 +21,20 @@ export function MetricCard({ card, loading }: Props) {
   const tone = comparisonTone(card);
 
   return (
-    <Card loading={loading} size="small" className="cs-metric-card" bordered>
-      <Statistic
-        title={card?.title || '—'}
-        value={formatCardValue(card ?? undefined)}
-        valueStyle={{ color: colors.text }}
-      />
-      {comparison && (
-        <Typography.Text
-          className={
-            tone === 'up'
-              ? 'cs-metric-compare cs-metric-compare--up'
-              : tone === 'down'
-                ? 'cs-metric-compare cs-metric-compare--down'
-                : 'cs-metric-compare'
-          }
-        >
-          {tone === 'up' && <ArrowUpOutlined style={{ marginRight: 4 }} />}
-          {tone === 'down' && <ArrowDownOutlined style={{ marginRight: 4 }} />}
-          {comparison}
-        </Typography.Text>
-      )}
-    </Card>
+      <div className="cs-kpi">
+        <div className="cs-kpi__label">{card?.title || '—'}</div>
+        {loading ? (
+            <Skeleton.Input active size="small" className="cs-kpi__skeleton" />
+        ) : (
+            <div className="cs-kpi__value">{formatCardValue(card ?? undefined)}</div>
+        )}
+        {comparison && !loading && (
+            <div className="cs-kpi__delta">
+              {tone === 'up' && <ArrowUpOutlined />}
+              {tone === 'down' && <ArrowDownOutlined />}
+              <span>{comparison}</span>
+            </div>
+        )}
+      </div>
   );
 }

@@ -1,47 +1,55 @@
 :root {
-  /* Accent scale (Medkit) */
-  --cs-mint-50: #d7e6d6;
-  --cs-mint-100: #b6d8c0;
-  --cs-mint-200: #78b5a3;
-  --cs-mint-400: #3b917d;
-  --cs-mint-600: #2c6d66;
-  --cs-mint-700: #245a54;
-  --cs-mint-800: #1e4b46;
+  /* Чернила */
+  --cs-ink-900: #141a26;
+  --cs-ink-800: #1b2433;
+  --cs-ink-700: #26364f;
+  --cs-ink-500: #5c6b84;
+  --cs-ink-300: #a9b3c4;
+  --cs-ink-100: #dce1ea;
 
-  /* Neutrals */
-  --cs-bg: #f6f9f7;
-  --cs-surface: #ffffff;
-  --cs-text: #1f2a37;
-  --cs-text-secondary: #5b6770;
-  --cs-placeholder: #8a949c;
-  --cs-border: #e1e8e4;
-  --cs-hover: #f1f5f3;
-  --cs-chart-muted: #c9d3ce;
+  /* Акцент */
+  --cs-accent: #b83a18;
+  --cs-accent-hover: #9a2f12;
+  --cs-accent-active: #7f250d;
+  --cs-accent-soft: #f3ddd3;
 
-  /* Functional */
-  --cs-success: #287a59;
-  --cs-success-bg: #e8f5ef;
-  --cs-warning: #b7791f;
-  --cs-warning-bg: #fbf3df;
-  --cs-error: #c44747;
-  --cs-error-bg: #fbeaea;
+  /* Нейтральные (бумага) */
+  --cs-bg: #f4f1ea;
+  --cs-surface: #fcfbf8;
+  --cs-text: #161b26;
+  --cs-text-secondary: #565c69;
+  --cs-placeholder: #858a95;
+  --cs-border: #d6d0c3;
+  --cs-hover: #ece8de;
+  --cs-chart-muted: #cfc9bb;
 
-  /* Aliases */
-  --cs-accent: var(--cs-mint-600);
-  --cs-accent-hover: var(--cs-mint-700);
-  --cs-accent-active: var(--cs-mint-800);
-  --cs-chart-primary: var(--cs-mint-400);
-  --cs-chart-secondary: var(--cs-mint-200);
-  --cs-chart-tertiary: var(--cs-mint-100);
+  /* Функциональные */
+  --cs-success: #2e7556;
+  --cs-success-bg: #e3f0e8;
+  --cs-warning: #9a6410;
+  --cs-warning-bg: #f6ebd3;
+  --cs-error: #b3261e;
+  --cs-error-bg: #f7e0dd;
+
+  /* Совместимость со старыми именами */
+  --cs-mint-50: #ebe6db;
+  --cs-mint-100: #d9d4c9;
+  --cs-mint-200: #a9b3c4;
+  --cs-mint-400: #26364f;
+  --cs-mint-600: #b83a18;
+  --cs-mint-700: #9a2f12;
+  --cs-mint-800: #7f250d;
+  --cs-chart-primary: var(--cs-ink-700);
+  --cs-chart-secondary: var(--cs-ink-500);
+  --cs-chart-tertiary: var(--cs-ink-300);
   --cs-grid: var(--cs-border);
 
-  /* Radius & elevation */
-  --cs-radius-sm: 8px;
-  --cs-radius-lg: 12px;
-  --cs-shadow-xs: 0 1px 2px rgba(31, 42, 55, 0.04);
-  --cs-shadow-modal: 0 8px 24px rgba(31, 42, 55, 0.1);
+  /* Формы и отступы */
+  --cs-radius-sm: 3px;
+  --cs-radius-lg: 6px;
+  --cs-shadow-xs: none;
+  --cs-shadow-modal: 0 12px 32px rgba(20, 26, 38, 0.18);
 
-  /* Spacing */
   --cs-space-1: 4px;
   --cs-space-2: 8px;
   --cs-space-3: 12px;
@@ -50,15 +58,13 @@
   --cs-space-6: 24px;
   --cs-space-8: 32px;
 
-  /* Layout */
-  --cs-header-height: 60px;
-  --cs-sider-width: 248px;
+  /* Каркас */
+  --cs-header-height: 56px;
+  --cs-sider-width: 232px;
   --cs-control-height: 40px;
-  --cs-content-max: 1120px;
+  --cs-content-max: 1180px;
 
-  /* Focus */
-  --cs-focus-ring: 0 0 0 3px rgba(59, 145, 125, 0.2);
-
-  /* Motion */
+  --cs-font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+  --cs-focus-ring: 0 0 0 3px rgba(184, 58, 24, 0.22);
   --cs-transition: 150ms ease;
 }
