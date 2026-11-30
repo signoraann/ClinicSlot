@@ -25,6 +25,15 @@ import { chartPoints, findSeries, inferColumns, rowsToRecords } from '@/utils/an
 import { defaultPeriod } from '@/utils/dates';
 import { formatNumber } from '@/utils/format';
 
+/** Убирает пустые часы в начале и в конце суток, чтобы график не тянулся нулями. */
+function trimEmptyEdges<T extends { value?: number | null }>(points: T[]): T[] {
+  const filled = points.map((p, i) => ((p.value ?? 0) > 0 ? i : -1)).filter((i) => i >= 0);
+  const first = filled[0];
+  const last = filled[filled.length - 1];
+  if (first === undefined || last === undefined) return [];
+  return points.slice(first, last + 1);
+}
+
 export function DoctorLoadPage() {
   const [filter, setFilter] = useState<PeriodFilter>(defaultPeriod());
 
@@ -36,7 +45,7 @@ export function DoctorLoadPage() {
   const data = query.data;
   const loading = query.isLoading;
   const byDoctor = chartPoints(findSeries(data, 'byDoctor'));
-  const byHour = chartPoints(findSeries(data, 'byHour'));
+  const byHour = trimEmptyEdges(chartPoints(findSeries(data, 'byHour')));
   const rows = rowsToRecords(data);
   const columns = inferColumns(rows);
   const hourPeak = Math.max(0, ...byHour.map((p) => p.value ?? 0));

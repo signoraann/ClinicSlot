@@ -37,7 +37,10 @@ export function OverviewPage() {
 
   const data = query.data;
   const loading = query.isLoading;
-  const weekly = chartPoints(findSeries(data, 'byWeek'), 'completed');
+  const weekly = chartPoints(findSeries(data, 'byWeek'), 'completed').map((p) => ({
+    ...p,
+    label: String(p.label).replace(/^\d{4}-W0?/, 'нед. '),
+  }));
   const bySpecialty = [...chartPoints(findSeries(data, 'bySpecialty'))].sort(
       (a, b) => (b.value ?? 0) - (a.value ?? 0),
   );
