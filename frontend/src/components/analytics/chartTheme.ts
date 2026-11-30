@@ -1,17 +1,17 @@
 import { colors, chartColors } from '@/theme';
 
-/** Оттенки Medkit для категорий (столбцы / сектора) */
+/** Последовательная палитра: от тёмного к светлому. Для категорий без смысла порядка */
 export const SERIES_PALETTE = [
-  colors.mint600,
-  colors.mint400,
-  colors.mint200,
-  colors.mint100,
-  '#5AA890',
-  '#4A9A82',
+  colors.ink700,
+  '#3F5273',
+  '#5C6F94',
+  '#7F8DA6',
+  '#A3AEC2',
+  '#C5CCD8',
   colors.chartMuted,
-  '#9BB8AE',
-  colors.mint50,
-  '#6BA89A',
+  colors.ink500,
+  colors.ink300,
+  '#DCE1EA',
 ] as const;
 
 export function shadeAt(index: number): string {
@@ -22,7 +22,7 @@ export const chartTheme = {
   colors: chartColors,
   palette: SERIES_PALETTE,
   grid: {
-    strokeDasharray: '3 3',
+    strokeDasharray: '',
     stroke: chartColors.grid,
     vertical: false,
   },
@@ -32,16 +32,19 @@ export const chartTheme = {
     tickLine: false as const,
   },
   tooltip: {
+    cursor: { fill: 'rgba(20, 26, 38, 0.05)' },
     contentStyle: {
-      background: colors.surface,
-      border: `1px solid ${chartColors.grid}`,
-      borderRadius: 8,
-      boxShadow: '0 1px 2px rgba(31, 42, 55, 0.04)',
+      background: colors.ink900,
+      border: 'none',
+      borderRadius: 3,
+      boxShadow: 'none',
       fontSize: 13,
+      color: '#FFFFFF',
       fontVariantNumeric: 'tabular-nums' as const,
     },
-    labelStyle: { color: colors.text, fontWeight: 500 },
+    itemStyle: { color: '#FFFFFF' },
+    labelStyle: { color: '#FFFFFF', fontWeight: 600 },
   },
-  barRadius: [4, 4, 0, 0] as [number, number, number, number],
-  barRadiusHorizontal: [0, 4, 4, 0] as [number, number, number, number],
+  barRadius: [2, 2, 0, 0] as [number, number, number, number],
+  barRadiusHorizontal: [0, 2, 2, 0] as [number, number, number, number],
 };

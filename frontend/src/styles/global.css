@@ -11,7 +11,7 @@ body,
   min-height: 100%;
   background: var(--cs-bg);
   color: var(--cs-text);
-  font-family: 'Inter Variable', Inter, system-ui, 'Segoe UI', sans-serif;
+  font-family: 'Onest Variable', Onest, system-ui, 'Segoe UI', sans-serif;
   font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
 }
@@ -30,17 +30,18 @@ a:hover {
 }
 
 .tabular-nums,
+.cs-mono,
 .ant-statistic-content,
-.ant-table-tbody td.ant-table-cell-fix-right,
-.cs-metric-value {
+.cs-kpi__value {
+  font-family: var(--cs-font-mono);
   font-variant-numeric: tabular-nums;
 }
 
-/* —— Page shell —— */
+/* —— Каркас страницы —— */
 .page-shell {
   display: flex;
   flex-direction: column;
-  gap: var(--cs-space-5);
+  gap: var(--cs-space-6);
   width: 100%;
   max-width: 100%;
 }
@@ -53,20 +54,23 @@ a:hover {
   display: flex;
   justify-content: space-between;
   gap: var(--cs-space-4);
-  align-items: flex-start;
+  align-items: flex-end;
   flex-wrap: wrap;
+  padding-bottom: var(--cs-space-4);
+  border-bottom: 1px solid var(--cs-border);
 }
 
 .page-header__title {
   margin: 0 !important;
-  font-size: 24px !important;
+  font-size: 26px !important;
   font-weight: 600 !important;
-  line-height: 1.3 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -0.02em;
   color: var(--cs-text) !important;
 }
 
 .page-header__desc {
-  margin: 4px 0 0 !important;
+  margin: 6px 0 0 !important;
   font-size: 14px;
   line-height: 1.5;
   color: var(--cs-text-secondary) !important;
@@ -77,7 +81,6 @@ a:hover {
   border: 1px solid var(--cs-border);
   border-radius: var(--cs-radius-lg);
   padding: var(--cs-space-5) var(--cs-space-6);
-  box-shadow: var(--cs-shadow-xs);
 }
 
 .filters-bar {
@@ -85,7 +88,8 @@ a:hover {
   flex-wrap: wrap;
   align-items: flex-end;
   gap: var(--cs-space-3);
-  padding-bottom: var(--cs-space-1);
+  padding: var(--cs-space-3) 0;
+  border-bottom: 1px dashed var(--cs-border);
 }
 
 .table-scroll {
@@ -93,24 +97,25 @@ a:hover {
   overflow-x: auto;
 }
 
-/* —— Auth —— */
+/* —— Вход (старые классы, если используются в других местах) —— */
 .auth-page {
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--cs-space-6);
-  background: var(--cs-bg);
+  background: var(--cs-ink-900);
 }
 
 .auth-card {
   width: 100%;
   max-width: 420px;
   background: var(--cs-surface);
-  border: 1px solid var(--cs-border);
-  border-radius: var(--cs-radius-lg);
+  border: none;
+  border-top: 4px solid var(--cs-accent);
+  border-radius: var(--cs-radius-sm);
   padding: var(--cs-space-8) var(--cs-space-6);
-  box-shadow: none;
+  box-shadow: var(--cs-shadow-modal);
 }
 
 .brand-mark {
@@ -119,16 +124,16 @@ a:hover {
   gap: 10px;
   font-weight: 600;
   color: var(--cs-text);
-  font-size: 16px;
-  letter-spacing: -0.01em;
+  font-size: 17px;
+  letter-spacing: -0.02em;
 }
 
 .brand-mark .cross {
-  width: 28px;
-  height: 28px;
-  border-radius: var(--cs-radius-sm);
-  background: var(--cs-mint-50);
-  color: var(--cs-mint-600);
+  width: 26px;
+  height: 26px;
+  border-radius: 2px;
+  background: var(--cs-accent);
+  color: #fff;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -137,37 +142,127 @@ a:hover {
   line-height: 1;
 }
 
-/* —— Analytics grids —— */
+/* —— Показатели (полоса KPI) —— */
 .metric-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--cs-space-4);
+  gap: 0;
+  background: var(--cs-surface);
+  border-top: 2px solid var(--cs-ink-900);
+  border-bottom: 1px solid var(--cs-border);
 }
 
+.cs-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 116px;
+  padding: 18px 20px 16px;
+}
+
+.cs-kpi + .cs-kpi {
+  border-left: 1px solid var(--cs-border);
+}
+
+.cs-kpi__label {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--cs-text-secondary);
+}
+
+.cs-kpi__value {
+  font-size: 30px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--cs-text);
+}
+
+.cs-kpi__delta {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--cs-text-secondary);
+}
+
+.cs-kpi__skeleton.ant-skeleton-element .ant-skeleton-input {
+  min-width: 120px;
+  height: 32px;
+}
+
+/* —— Графики (без рамок, 12-колоночная сетка) —— */
 .charts-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--cs-space-4);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 36px 44px;
 }
 
-.charts-grid .full {
+.charts-grid > * {
+  grid-column: span 6;
+}
+
+.charts-grid > .full {
   grid-column: 1 / -1;
 }
 
-.hint-box {
-  background: var(--cs-bg);
-  border: 1px solid var(--cs-border);
-  border-left: 3px solid var(--cs-mint-400);
-  padding: 12px 14px;
-  color: var(--cs-text-secondary);
-  font-size: 13px;
-  line-height: 1.5;
-  border-radius: 0 var(--cs-radius-sm) var(--cs-radius-sm) 0;
+.charts-grid > .span-7 {
+  grid-column: span 7;
 }
 
-/* —— Layout —— */
-.app-sider {
-  border-right: 1px solid var(--cs-border) !important;
+.charts-grid > .span-5 {
+  grid-column: span 5;
+}
+
+.cs-figure {
+  margin: 0;
+  min-width: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--cs-ink-900);
+}
+
+.cs-figure__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--cs-space-3);
+  margin-bottom: var(--cs-space-4);
+}
+
+.cs-figure__title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--cs-text);
+}
+
+.cs-figure__sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--cs-text-secondary);
+}
+
+.cs-figure__body {
+  width: 100%;
+}
+
+.hint-box {
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--cs-accent);
+  padding: 4px 0 4px 14px;
+  color: var(--cs-text-secondary);
+  font-size: 13px;
+  line-height: 1.55;
+  border-radius: 0;
+}
+
+/* —— Боковая панель и шапка —— */
+.app-sider.ant-layout-sider {
+  background: var(--cs-ink-900) !important;
 }
 
 .app-sider .ant-layout-sider-children {
@@ -176,31 +271,59 @@ a:hover {
 }
 
 .app-sider-brand {
-  padding: 18px 16px 12px;
   flex-shrink: 0;
+  padding: 18px 20px 16px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.app-sider .brand-mark {
+  color: #fff;
 }
 
 .app-sider .ant-menu {
   flex: 1;
+  background: transparent;
   padding-bottom: 16px;
 }
 
 .app-sider .ant-menu-item-group-title {
-  padding: 12px 20px 6px !important;
-  text-transform: none;
-  letter-spacing: 0;
+  padding: 14px 20px 6px !important;
+  letter-spacing: 0.04em;
   font-weight: 500;
 }
 
 .app-header {
   height: var(--cs-header-height) !important;
   line-height: var(--cs-header-height) !important;
-  border-bottom: 1px solid var(--cs-border);
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 var(--cs-space-5) !important;
   background: var(--cs-surface) !important;
+  border-bottom: 1px solid var(--cs-border);
+}
+
+.app-header__left {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-3);
+}
+
+.app-header__date {
+  display: block;
+  font-size: 13px;
+  color: var(--cs-text-secondary);
+}
+
+.app-header__date::first-letter {
+  text-transform: uppercase;
+}
+
+.app-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--cs-space-3);
 }
 
 .app-header__user {
@@ -219,84 +342,32 @@ a:hover {
   color: var(--cs-text-secondary);
 }
 
-.app-avatar {
-  background: var(--cs-mint-50) !important;
-  color: var(--cs-mint-600) !important;
+.app-initials {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: var(--cs-radius-sm);
+  background: var(--cs-ink-900);
+  color: #fff;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   cursor: pointer;
+  transition: background var(--cs-transition);
+}
+
+.app-initials:hover {
+  background: var(--cs-accent);
 }
 
 .content-wrap {
-  padding: var(--cs-space-6);
+  padding: var(--cs-space-6) var(--cs-space-8);
   min-height: calc(100vh - var(--cs-header-height));
   background: var(--cs-bg);
 }
 
-/* —— Metric cards —— */
-.cs-metric-card.ant-card {
-  height: 100%;
-  border-color: var(--cs-border);
-  box-shadow: none;
-}
-
-.cs-metric-card .ant-card-body {
-  padding: 20px;
-  min-height: 112px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.cs-metric-card .ant-statistic-title {
-  font-size: 13px;
-  color: var(--cs-text-secondary);
-  margin-bottom: 8px;
-  line-height: 1.4;
-}
-
-.cs-metric-card .ant-statistic-content {
-  font-size: 28px !important;
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--cs-text) !important;
-}
-
-.cs-metric-compare {
-  font-size: 13px;
-  color: var(--cs-text-secondary);
-  margin-top: auto;
-}
-
-.cs-metric-compare--up {
-  color: var(--cs-success);
-}
-
-.cs-metric-compare--down {
-  color: var(--cs-error);
-}
-
-/* —— Chart cards —— */
-.cs-chart-card.ant-card {
-  border-color: var(--cs-border);
-  box-shadow: none;
-}
-
-.cs-chart-card .ant-card-head {
-  min-height: 48px;
-  padding: 0 20px;
-  border-bottom: none;
-}
-
-.cs-chart-card .ant-card-head-title {
-  font-size: 15px;
-  font-weight: 600;
-  padding: 16px 0 0;
-}
-
-.cs-chart-card .ant-card-body {
-  padding: 8px 16px 20px;
-}
-
-/* —— Status tags —— */
+/* —— Статусы —— */
 .cs-status.ant-tag {
   display: inline-flex;
   align-items: center;
@@ -304,7 +375,7 @@ a:hover {
   margin-inline-end: 0;
   padding: 2px 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: 3px;
   font-size: 13px;
   font-weight: 500;
   line-height: 22px;
@@ -324,8 +395,8 @@ a:hover {
 }
 
 .cs-status--accent {
-  background: var(--cs-mint-50);
-  color: var(--cs-mint-600);
+  background: var(--cs-accent-soft);
+  color: var(--cs-accent-hover);
 }
 
 .cs-status--success {
@@ -343,29 +414,28 @@ a:hover {
   color: var(--cs-warning);
 }
 
-/* —— Tables —— */
+/* —— Таблицы —— */
 .ant-table-wrapper .ant-table-thead > tr > th {
   font-size: 12px;
   font-weight: 600;
-  text-transform: none;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--cs-ink-900) !important;
 }
 
 .ant-table-wrapper .ant-table-tbody > tr > td {
   border-inline: none;
 }
 
-.page-card .ant-table-wrapper .ant-table {
-  border-radius: var(--cs-radius-lg);
+.ant-table-wrapper .ant-table {
+  background: transparent;
 }
 
-/* —— Modal elevation —— */
+/* —— Модальные окна, кнопки, пагинация —— */
 .ant-modal-content,
 .ant-drawer-content {
   box-shadow: var(--cs-shadow-modal);
 }
 
-/* —— Focus —— */
 .ant-btn:focus-visible,
 .ant-input:focus-visible,
 .ant-select-focused .ant-select-selector,
@@ -373,38 +443,212 @@ a:hover {
   outline: none;
 }
 
-.ant-btn-primary:not(:disabled):hover {
-  background: var(--cs-accent-hover) !important;
-}
-
-.ant-btn-primary:not(:disabled):active {
-  background: var(--cs-accent-active) !important;
-}
-
 .ant-btn-default:not(:disabled):hover {
-  border-color: var(--cs-mint-100) !important;
-  color: var(--cs-text) !important;
+  border-color: var(--cs-ink-900) !important;
+  color: var(--cs-ink-900) !important;
 }
 
 .ant-pagination .ant-pagination-item-active {
-  background: var(--cs-mint-600);
-  border-color: var(--cs-mint-600);
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
 }
 
 .ant-pagination .ant-pagination-item-active a {
   color: #fff !important;
 }
 
-/* —— Empty —— */
 .ant-empty-description {
   color: var(--cs-text-secondary);
 }
 
+/* —— Вход и регистрация (split) —— */
+.auth-split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  min-height: 100vh;
+  background: var(--cs-bg);
+}
+
+.auth-split__aside {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 40px 48px;
+  background: var(--cs-ink-900);
+  color: #fff;
+}
+
+.auth-split__aside .brand-mark {
+  color: #fff;
+}
+
+.auth-split__headline {
+  max-width: 440px;
+  margin: 0 0 12px;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: #fff;
+}
+
+.auth-split__lead {
+  max-width: 420px;
+  margin: 0 0 28px;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #b6becd;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 420px;
+}
+
+.slot-cell {
+  height: 34px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+
+.slot-cell--b {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+}
+
+.slot-cell--x {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.16) 0 4px,
+          transparent 4px 8px
+  );
+}
+
+.slot-legend {
+  display: flex;
+  gap: 18px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: #8e99ae;
+}
+
+.slot-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.slot-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 2px;
+}
+
+.slot-legend i.b {
+  background: var(--cs-accent);
+  border-color: var(--cs-accent);
+}
+
+.slot-legend i.x {
+  border-color: transparent;
+  background: repeating-linear-gradient(
+          135deg,
+          rgba(255, 255, 255, 0.3) 0 2px,
+          transparent 2px 4px
+  );
+}
+
+.auth-split__main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 32px;
+}
+
+.auth-form {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-form--wide {
+  max-width: 520px;
+}
+
+.auth-form__brand {
+  display: none;
+  margin-bottom: 24px;
+}
+
+.auth-form__title {
+  margin: 0 0 6px;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--cs-text);
+}
+
+.auth-form__sub {
+  margin: 0 0 24px;
+  font-size: 14px;
+  color: var(--cs-text-secondary);
+}
+
+.auth-form__alt {
+  margin: 20px 0 0;
+  font-size: 14px;
+  color: var(--cs-text-secondary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+}
+
+.form-grid .full {
+  grid-column: 1 / -1;
+}
+
+/* —— Адаптивность —— */
 @media (max-width: 1100px) {
   .metric-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .charts-grid {
+  .cs-kpi + .cs-kpi {
+    border-left: none;
+  }
+  .cs-kpi:nth-child(even) {
+    border-left: 1px solid var(--cs-border);
+  }
+  .cs-kpi:nth-child(n + 3) {
+    border-top: 1px solid var(--cs-border);
+  }
+  .charts-grid > *,
+  .charts-grid > .span-7,
+  .charts-grid > .span-5 {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 900px) {
+  .auth-split {
+    grid-template-columns: 1fr;
+  }
+  .auth-split__aside {
+    display: none;
+  }
+  .auth-form__brand {
+    display: inline-flex;
+  }
+  .form-grid {
     grid-template-columns: 1fr;
   }
 }
@@ -412,6 +656,12 @@ a:hover {
 @media (max-width: 768px) {
   .metric-grid {
     grid-template-columns: 1fr;
+  }
+  .cs-kpi:nth-child(even) {
+    border-left: none;
+  }
+  .cs-kpi + .cs-kpi {
+    border-top: 1px solid var(--cs-border);
   }
   .content-wrap {
     padding: var(--cs-space-3);
@@ -442,8 +692,7 @@ a:hover {
   }
   .page-card,
   .ant-card,
-  .cs-metric-card,
-  .cs-chart-card {
+  .cs-figure {
     box-shadow: none !important;
     border-color: #ddd !important;
   }

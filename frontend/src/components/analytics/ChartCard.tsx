@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react';
-import { Card, Spin } from 'antd';
+import { Spin } from 'antd';
 import { EmptyChart } from './EmptyChart';
 
 interface Props {
   title: string;
+  subtitle?: string;
   loading?: boolean;
   empty?: boolean;
   emptyText?: string;
@@ -14,28 +15,36 @@ interface Props {
 }
 
 export function ChartCard({
-  title,
-  loading,
-  empty,
-  emptyText,
-  extra,
-  children,
-  className,
-  height = 280,
-}: Props) {
+                            title,
+                            subtitle,
+                            loading,
+                            empty,
+                            emptyText,
+                            extra,
+                            children,
+                            className,
+                            height = 280,
+                          }: Props) {
   return (
-    <Card title={title} extra={extra} className={`cs-chart-card ${className || ''}`.trim()} size="small">
-      <div style={{ height, width: '100%' }}>
-        {loading ? (
-          <div style={{ height: '100%', display: 'grid', placeItems: 'center' }}>
-            <Spin />
+      <figure className={`cs-figure ${className || ''}`.trim()}>
+        <div className="cs-figure__head">
+          <div>
+            <h3 className="cs-figure__title">{title}</h3>
+            {subtitle && <p className="cs-figure__sub">{subtitle}</p>}
           </div>
-        ) : empty ? (
-          <EmptyChart description={emptyText} />
-        ) : (
-          children
-        )}
-      </div>
-    </Card>
+          {extra}
+        </div>
+        <div className="cs-figure__body" style={{ height }}>
+          {loading ? (
+              <div style={{ height: '100%', display: 'grid', placeItems: 'center' }}>
+                <Spin />
+              </div>
+          ) : empty ? (
+              <EmptyChart description={emptyText} />
+          ) : (
+              children
+          )}
+        </div>
+      </figure>
   );
 }
