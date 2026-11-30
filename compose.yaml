@@ -1,0 +1,66 @@
+name: clinicslot
+
+services:
+  db:
+    image: postgres:17.2
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-clinicslot}
+      POSTGRES_USER: ${POSTGRES_USER:-clinicslot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clinicslot}
+    volumes:
+      - clinicslot_pgdata:/var/lib/postgresql/data
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    environment:
+      DB_HOST: db
+      DB_PORT: 5432
+      POSTGRES_DB: ${POSTGRES_DB:-clinicslot}
+      POSTGRES_USER: ${POSTGRES_USER:-clinicslot}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-clinicslot}
+      SERVER_PORT: 8080
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-}
+      BOOTSTRAP_ADMIN_USERNAME: ${BOOTSTRAP_ADMIN_USERNAME:-admin}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-DemoPass123!}
+      DEMO_REFERENCE_DATE: ${DEMO_REFERENCE_DATE:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      CLINICSLOT_CANCEL_HOURS: ${CLINICSLOT_CANCEL_HOURS:-2}
+      CLINICSLOT_MAX_ACTIVE_APPOINTMENTS: ${CLINICSLOT_MAX_ACTIVE_APPOINTMENTS:-5}
+      CLINICSLOT_CHECKIN_MINUTES_BEFORE: ${CLINICSLOT_CHECKIN_MINUTES_BEFORE:-60}
+      CLINICSLOT_NOSHOW_GRACE_MINUTES: ${CLINICSLOT_NOSHOW_GRACE_MINUTES:-15}
+      CLINICSLOT_WAIT_THRESHOLD_MINUTES: ${CLINICSLOT_WAIT_THRESHOLD_MINUTES:-15}
+      CLINICSLOT_SLOT_HORIZON_DAYS: ${CLINICSLOT_SLOT_HORIZON_DAYS:-45}
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${SERVER_PORT:-8080}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/actuator/health | grep -q UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 36
+      start_period: 90s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "${FRONTEND_PORT:-80}:80"
+
+volumes:
+  clinicslot_pgdata:

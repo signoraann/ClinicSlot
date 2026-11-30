@@ -1,0 +1,127 @@
+@startuml ClinicSlot_ER
+!theme plain
+title ER-диаграмма ClinicSlot (логические имена сущностей)
+
+entity Specialty {
+  * id
+  --
+  name
+  active
+}
+
+entity Service {
+  * id
+  --
+  name
+  specialtyId
+  durationMinutes
+  active
+}
+
+entity Cabinet {
+  * id
+  --
+  number
+  floor
+  active
+}
+
+entity Doctor {
+  * id
+  --
+  lastName
+  firstName
+  specialtyId
+  cabinetId
+  active
+}
+
+entity Patient {
+  * id
+  --
+  lastName
+  firstName
+  phone
+  active
+}
+
+entity User {
+  * id
+  --
+  username
+  role
+  enabled
+  doctorId
+  patientId
+}
+
+entity DoctorScheduleRule {
+  * id
+  --
+  doctorId
+  weekday
+  startTime
+  endTime
+  slotMinutes
+}
+
+entity ScheduleException {
+  * id
+  --
+  doctorId
+  date
+  type
+}
+
+entity Slot {
+  * id
+  --
+  doctorId
+  startAt
+  endAt
+  status
+  version
+}
+
+entity Appointment {
+  * id
+  --
+  patientId
+  doctorId
+  slotId
+  serviceId
+  status
+  version
+}
+
+entity AppointmentStatusHistory {
+  * id
+  --
+  appointmentId
+  fromStatus
+  toStatus
+}
+
+entity CancellationReason {
+  * id
+  --
+  name
+  initiator
+}
+
+Specialty ||--o{ Service
+Specialty ||--o{ Doctor
+Cabinet ||--o{ Doctor
+Doctor ||--o{ DoctorScheduleRule
+Doctor ||--o{ ScheduleException
+Doctor ||--o{ Slot
+Doctor ||--o{ Appointment
+Patient ||--o{ Appointment
+Slot ||--o{ Appointment
+Service ||--o{ Appointment
+Appointment ||--o{ AppointmentStatusHistory
+CancellationReason ||--o{ Appointment
+User }o--|| Doctor
+User }o--|| Patient
+
+@enduml

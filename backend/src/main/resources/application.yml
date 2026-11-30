@@ -1,0 +1,84 @@
+spring:
+  application:
+    name: clinicslot
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${POSTGRES_DB:clinicslot}
+    username: ${POSTGRES_USER:clinicslot}
+    password: ${POSTGRES_PASSWORD:clinicslot}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    time-zone: Europe/Minsk
+    serialization:
+      write-dates-as-timestamps: false
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    session:
+      cookie:
+        name: CLINICSLOT_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${COOKIE_SECURE:false}
+  error:
+    include-stacktrace: never
+    include-message: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: when_authorized
+
+clinicslot:
+  timezone: Europe/Minsk
+  cancel-hours: ${CLINICSLOT_CANCEL_HOURS:2}
+  max-active-appointments: ${CLINICSLOT_MAX_ACTIVE_APPOINTMENTS:5}
+  checkin-minutes-before: ${CLINICSLOT_CHECKIN_MINUTES_BEFORE:60}
+  noshow-grace-minutes: ${CLINICSLOT_NOSHOW_GRACE_MINUTES:15}
+  wait-threshold-minutes: ${CLINICSLOT_WAIT_THRESHOLD_MINUTES:15}
+  slot-horizon-days: ${CLINICSLOT_SLOT_HORIZON_DAYS:45}
+  load-high-threshold: ${CLINICSLOT_LOAD_HIGH_THRESHOLD:90}
+  load-low-threshold: ${CLINICSLOT_LOAD_LOW_THRESHOLD:40}
+  bootstrap-admin-username: ${BOOTSTRAP_ADMIN_USERNAME:admin}
+  bootstrap-admin-password: ${BOOTSTRAP_ADMIN_PASSWORD:}
+  demo-password: ${DEMO_PASSWORD:DemoPass123!}
+  demo-reference-date: ${DEMO_REFERENCE_DATE:}
+
+springdoc:
+  api-docs:
+    path: /api/v1/api-docs
+  swagger-ui:
+    path: /api/v1/swagger-ui.html
+
+logging:
+  level:
+    org.springframework.security: INFO
+---
+spring:
+  config:
+    activate:
+      on-profile: demo
+---
+spring:
+  config:
+    activate:
+      on-profile: prod
+server:
+  servlet:
+    session:
+      cookie:
+        secure: true

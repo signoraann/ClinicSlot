@@ -1,0 +1,28 @@
+@startuml ClinicSlot_Screens
+!theme plain
+title Карта экранов
+
+(*) --> Login
+Login --> Register : пациент
+Login --> Home
+
+Home --> Analytics : ADMIN
+Home --> Appointments
+Home --> Schedule
+Home --> Patients : REGISTRAR/ADMIN
+Home --> Doctors : ADMIN
+Home --> References : ADMIN
+Home --> Users : ADMIN
+Home --> Reports : ADMIN
+Home --> Profile
+
+Analytics --> Overview
+Analytics --> DoctorLoad
+Analytics --> Services
+Analytics --> Cancellations
+Analytics --> Waiting
+
+Appointments --> BookingWizard
+Appointments --> AppointmentDetail
+
+@enduml

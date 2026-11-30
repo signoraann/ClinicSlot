@@ -1,0 +1,26 @@
+@startuml ClinicSlot_Architecture
+!theme plain
+title Архитектура ClinicSlot
+
+actor Пользователь
+node "Клиентский узел" {
+  component "Браузер\n(React SPA)" as Browser
+}
+
+node "Серверный узел" {
+  component "Nginx\nстатика + /api" as Nginx
+  component "Spring Boot\n/api/v1" as API
+  database "PostgreSQL 17" as DB
+}
+
+Пользователь --> Browser
+Browser --> Nginx : HTTP
+Nginx --> API : /api
+API --> DB : JDBC
+
+note right of API
+  Controller → Service → Repository
+  Аналитика только на сервере
+end note
+
+@enduml

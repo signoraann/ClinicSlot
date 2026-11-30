@@ -1,0 +1,44 @@
+# IDE
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Env / secrets
+.env
+*.pem
+*.key
+!infra/nginx/*.example
+
+# Backend
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+frontend/playwright-report/
+frontend/test-results/
+*.log
+npm-debug.log*
+
+# Docker volumes / local
+data/
+postgres-data/
+
+# Build
+*.class
+*.jar
+!backend/src/**/maven-wrapper.jar
+*.war
+*.ear

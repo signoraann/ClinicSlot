@@ -1,0 +1,11 @@
+export * from './client';
+export * as authApi from './auth';
+export * as usersApi from './users';
+export * as referencesApi from './references';
+export * as patientsApi from './patients';
+export * as doctorsApi from './doctors';
+export * as scheduleApi from './schedule';
+export * as appointmentsApi from './appointments';
+export * as meApi from './me';
+export * as analyticsApi from './analytics';
+export * as reportsApi from './reports';

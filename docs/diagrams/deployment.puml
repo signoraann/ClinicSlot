@@ -1,0 +1,26 @@
+@startuml ClinicSlot_Deployment
+!theme plain
+title Развёртывание на двух физических узлах
+
+node "ПК-клиент (узел 1)" {
+  artifact "Браузер" as BR
+}
+
+node "ПК-сервер (узел 2)" {
+  node "Docker Compose" {
+    artifact "frontend\n(Nginx :80)" as FE
+    artifact "backend\n(:8080)" as BE
+    database "PostgreSQL\n(:5432)" as PG
+  }
+}
+
+BR -[#blue]-> FE : http://IP-сервера/
+FE --> BE : /api
+BE --> PG
+
+note bottom of BR
+  Контейнеры на одном сервере
+  не являются разными узлами
+end note
+
+@enduml

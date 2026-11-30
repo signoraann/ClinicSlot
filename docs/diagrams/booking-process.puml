@@ -1,0 +1,28 @@
+@startuml ClinicSlot_Booking
+!theme plain
+title Алгоритм записи на приём
+
+start
+:Выбор специальности;
+:Выбор врача (active);
+:Выбор услуги\n(specialty совпадает);
+:Запрос свободных слотов;
+if (Слот FREE и в будущем?) then (да)
+  :Проверка лимита активных записей;
+  :Проверка пересечений времени пациента;
+  :Optimistic lock слота;
+  if (Конфликт версии / unique?) then (да)
+    :HTTP 409 SLOT_ALREADY_BOOKED;
+    stop
+  else (нет)
+    :Создать Appointment BOOKED;
+    :Слот → BOOKED;
+    :Запись в StatusHistory;
+    stop
+  endif
+else (нет)
+  :Ошибка валидации;
+  stop
+endif
+
+@enduml
